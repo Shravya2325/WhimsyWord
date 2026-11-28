@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhimsyWord — Word Meanings Dictionary</title>
+    <link rel="stylesheet" href="meanings.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <header class="dict-header">
+        <div class="dict-nav">
+            <a href="index.html" class="dict-logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">WhimsyWord</span>
+            </a>
+            <div class="dict-nav-links">
+                <a href="index.html" class="nav-link">← Back to App</a>
+            </div>
+        </div>
+
+        <div class="dict-hero">
+            <h1 class="dict-title">📚 Word Meanings</h1>
+            <p class="dict-subtitle">Discover the beauty and depth of every word</p>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Type any word to explore its meaning..." autocomplete="off">
+                    <button class="search-btn" onclick="lookupWord()">Define</button>
+                </div>
+                <div class="search-suggestions" id="suggestions"></div>
+            </div>
+
+            <div class="quick-tags">
+                <span class="quick-tag" onclick="quickSearch('serendipity')">serendipity</span>
+                <span class="quick-tag" onclick="quickSearch('ephemeral')">ephemeral</span>
+                <span class="quick-tag" onclick="quickSearch('luminous')">luminous</span>
+                <span class="quick-tag" onclick="quickSearch('petrichor')">petrichor</span>
+                <span class="quick-tag" onclick="quickSearch('sonder')">sonder</span>
+                <span class="quick-tag" onclick="quickSearch('hiraeth')">hiraeth</span>
+                <span class="quick-tag" onclick="quickSearch('saudade')">saudade</span>
+                <span class="quick-tag" onclick="quickSearch('wanderlust')">wanderlust</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dict-main">
+        <section class="word-of-day" id="word-of-day">
+            <div class="wod-badge">✨ Word of the Day</div>
+            <div class="wod-content">
+                <h2 class="wod-word" id="wod-word"></h2>
+                <p class="wod-phonetic" id="wod-phonetic"></p>
+                <p class="wod-definition" id="wod-definition"></p>
+            </div>
+        </section>
+
+        <section class="search-result hidden" id="search-result">
+            <div class="result-card">
+                <div class="result-header">
+                    <div class="result-word-section">
+                        <h2 class="result-word" id="result-word"></h2>
+                        <p class="result-phonetic" id="result-phonetic"></p>
+                    </div>
+                    <button class="audio-btn" id="audio-btn" onclick="playPronunciation()">🔊 Listen</button>
+                </div>
+                <div class="result-body" id="result-body"></div>
+            </div>
+        </section>
+
+        <section class="loading-state hidden" id="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Consulting the lexicon...</p>
+        </section>
+
+        <section class="error-state hidden" id="error-state">
+            <div class="error-icon">📖</div>
+            <h3>Word Not Found</h3>
+            <p id="error-message">We couldn't find that word. Try another search.</p>
+        </section>
+
+        <section class="browse-section">
+            <h2 class="section-title">🗂️ Browse by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="browseCategory('beautiful')">
+                    <div class="cat-icon">🌸</div>
+                    <h3>Beautiful Words</h3>
+                    <p>Words that sound as lovely as they mean</p>
+                </div>
+                <div class="category-card" onclick="browseCategory('emotions')">
+                    <div class="cat-icon">💫</div>
+                    <h3>Emotions</h3>
+                    <p>Words that capture feelings</p>
+                </div>
+                <div class="category-card" onclick="browseCategory('nature')">
+                    <div class="cat-icon">🌿</div>
+                    <h3>Nature</h3>
+                    <p>Words inspired by the natural world</p>
+                </div>
+                <div class="category-card" onclick="browseCategory('philosophy')">
+                    <div class="cat-icon">🔮</div>
+                    <h3>Philosophy</h3>
+                    <p>Deep words for deep thoughts</p>
+                </div>
+                <div class="category-card" onclick="browseCategory('japanese')">
+                    <div class="cat-icon">🎌</div>
+                    <h3>Japanese Concepts</h3>
+                    <p>Untranslatable Japanese words</p>
+                </div>
+                <div class="category-card" onclick="browseCategory('old')">
+                    <div class="cat-icon">📜</div>
+                    <h3>Archaic & Rare</h3>
+                    <p>Forgotten words worth remembering</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-results hidden" id="category-results">
+            <div class="cat-results-header">
+                <h2 id="cat-results-title"></h2>
+                <button class="btn-back" onclick="hideCategoryResults()">← Back</button>
+            </div>
+            <div class="cat-words-grid" id="cat-words-grid"></div>
+        </section>
+
+        <section class="recent-section" id="recent-section">
+            <h2 class="section-title">🕐 Recent Searches</h2>
+            <div class="recent-list" id="recent-list">
+                <p class="no-recent">Your search history will appear here</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="dict-footer">
+        <p>✦ WhimsyWord Dictionary — Every word has a story ✦</p>
+    </footer>
+
+    <script src="meanings.js"></script>
+</body>
+</html>

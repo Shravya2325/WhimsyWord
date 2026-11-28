@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhimsyWord — AI Stories & Poetry</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Landing / Auth Page -->
+    <div id="landing-page" class="page active">
+        <nav class="landing-nav">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">WhimsyWord</span>
+            </div>
+            <div class="nav-links">
+                <button class="btn-ghost" onclick="showLogin()">Login</button>
+                <button class="btn-primary" onclick="showRegister()">Get Started</button>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="word-1">Where</span>
+                    <span class="word-2">Words</span>
+                    <span class="word-3">Come</span>
+                    <span class="word-4">Alive</span>
+                </h1>
+                <p class="hero-subtitle">AI-generated stories & poetry. Explore meanings. Create your own magical tales.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-lg" onclick="showRegister()">Start Creating ✦</button>
+                    <button class="btn-outline btn-lg" onclick="showLogin()">Sign In</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="card-icon">📖</div>
+                    <div class="card-text">AI Stories</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">🪶</div>
+                    <div class="card-text">Poetry</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">📚</div>
+                    <div class="card-text">Word Meanings</div>
+                </div>
+                <div class="floating-card card-4">
+                    <div class="card-icon">✨</div>
+                    <div class="card-text">Your Creations</div>
+                </div>
+                <div class="hero-orb"></div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered</h3>
+                <p>Generate unique stories and poems with intelligent AI</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Explore Meanings</h3>
+                <p>Discover definitions and origins of any word</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✍️</div>
+                <h3>Create Yourself</h3>
+                <p>Write and save your own stories and poems</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Your Library</h3>
+                <p>Build a personal collection of your works</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="auth-container">
+            <button class="back-btn" onclick="showPage('landing')">← Back</button>
+            <div class="auth-card">
+                <div class="auth-logo">✦ WhimsyWord</div>
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Sign in to continue your journey</p>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Sign In ✦</button>
+                </form>
+                <div class="auth-footer">
+                    Don't have an account? <a href="#" onclick="showRegister()">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page">
+        <div class="auth-container">
+            <button class="back-btn" onclick="showPage('landing')">← Back</button>
+            <div class="auth-card">
+                <div class="auth-logo">✦ WhimsyWord</div>
+                <h2>Join WhimsyWord</h2>
+                <p class="auth-subtitle">Create your account and start creating</p>
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Create a password" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Create Account ✦</button>
+                </form>
+                <div class="auth-footer">
+                    Already have an account? <a href="#" onclick="showLogin()">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <nav class="dashboard-nav">
+            <div class="logo" onclick="switchTab('home')">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">WhimsyWord</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="home" onclick="switchTab('home')">🏠 Home</button>
+                <button class="nav-tab" data-tab="stories" onclick="switchTab('stories')">📖 Stories</button>
+                <button class="nav-tab" data-tab="poetry" onclick="switchTab('poetry')">🪶 Poetry</button>
+                <button class="nav-tab" data-tab="meanings" onclick="window.location.href='meanings.html'">📚 Meanings</button>
+                <button class="nav-tab" data-tab="myworks" onclick="switchTab('myworks')">✨ My Works</button>
+            </div>
+            <div class="nav-user">
+                <span id="user-display-name" class="user-name"></span>
+                <button class="btn-ghost btn-sm" onclick="handleLogout()">Logout</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-main">
+            <div id="tab-home" class="tab-content active">
+                <div class="welcome-banner">
+                    <h1 id="welcome-msg">Welcome back!</h1>
+                    <p>Ready to create something magical today?</p>
+                </div>
+                <div class="quick-actions">
+                    <div class="quick-action-card" onclick="switchTab('stories')">
+                        <div class="qa-icon">📖</div>
+                        <h3>AI Story Generator</h3>
+                        <p>Generate a unique story</p>
+                    </div>
+                    <div class="quick-action-card" onclick="switchTab('poetry')">
+                        <div class="qa-icon">🪶</div>
+                        <h3>AI Poetry</h3>
+                        <p>Compose beautiful poems</p>
+                    </div>
+                    <div class="quick-action-card" onclick="window.location.href='meanings.html'">
+                        <div class="qa-icon">📚</div>
+                        <h3>Word Meanings</h3>
+                        <p>Look up any word</p>
+                    </div>
+                    <div class="quick-action-card" onclick="switchTab('myworks')">
+                        <div class="qa-icon">✍️</div>
+                        <h3>Write Your Own</h3>
+                        <p>Create your masterpiece</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-stories" class="tab-content">
+                <div class="content-header">
+                    <h2>📖 AI Story Generator</h2>
+                    <p>Generate unique, creative stories with AI</p>
+                </div>
+                <div class="generator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Genre</label>
+                            <select id="story-genre">
+                                <option value="fantasy">Fantasy</option>
+                                <option value="mystery">Mystery</option>
+                                <option value="romance">Romance</option>
+                                <option value="scifi">Sci-Fi</option>
+                                <option value="horror">Horror</option>
+                                <option value="adventure">Adventure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Theme / Keywords</label>
+                            <input type="text" id="story-theme" placeholder="e.g., dragon, forest, magic">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Story Title (optional)</label>
+                        <input type="text" id="story-title" placeholder="Enter a title or leave blank for AI to generate">
+                    </div>
+                    <button class="btn-primary" onclick="generateStory()">✨ Generate Story</button>
+                </div>
+                <div id="story-output" class="output-area hidden">
+                    <div class="output-header">
+                        <h3 id="story-output-title"></h3>
+                        <button class="btn-outline btn-sm" onclick="saveWork('story')">💾 Save to My Works</button>
+                    </div>
+                    <div id="story-output-text" class="output-text"></div>
+                </div>
+            </div>
+
+            <div id="tab-poetry" class="tab-content">
+                <div class="content-header">
+                    <h2>🪶 AI Poetry Composer</h2>
+                    <p>Compose beautiful poems in various styles</p>
+                </div>
+                <div class="generator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Poem Style</label>
+                            <select id="poem-style">
+                                <option value="haiku">Haiku</option>
+                                <option value="sonnet">Sonnet</option>
+                                <option value="freeverse">Free Verse</option>
+                                <option value="limerick">Limerick</option>
+                                <option value="ode">Ode</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Theme / Subject</label>
+                            <input type="text" id="poem-theme" placeholder="e.g., nature, love, stars">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mood</label>
+                        <select id="poem-mood">
+                            <option value="joyful">Joyful</option>
+                            <option value="melancholy">Melancholy</option>
+                            <option value="romantic">Romantic</option>
+                            <option value="mysterious">Mysterious</option>
+                            <option value="peaceful">Peaceful</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="generatePoem()">🪶 Compose Poem</button>
+                </div>
+                <div id="poem-output" class="output-area hidden">
+                    <div class="output-header">
+                        <h3 id="poem-output-title"></h3>
+                        <button class="btn-outline btn-sm" onclick="saveWork('poem')">💾 Save to My Works</button>
+                    </div>
+                    <div id="poem-output-text" class="output-text poem-text"></div>
+                </div>
+            </div>
+
+            <div id="tab-meanings" class="tab-content">
+                <div class="content-header">
+                    <h2>📚 Word Meanings</h2>
+                    <p>Discover the meaning and origin of any word</p>
+                </div>
+                <div class="generator-form">
+                    <div class="form-group">
+                        <label>Enter a word</label>
+                        <div class="search-row">
+                            <input type="text" id="meaning-word" placeholder="e.g., serendipity" onkeydown="if(event.key==='Enter')getMeaning()">
+                            <button class="btn-primary" onclick="getMeaning()">🔍 Look Up</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="meaning-output" class="output-area hidden">
+                    <div id="meaning-result"></div>
+                </div>
+            </div>
+
+            <div id="tab-myworks" class="tab-content">
+                <div class="content-header">
+                    <h2>✨ My Works</h2>
+                    <p>Your personal collection of stories and poems</p>
+                </div>
+                <div class="myworks-actions">
+                    <button class="btn-primary" onclick="openWriter('story')">✍️ Write a Story</button>
+                    <button class="btn-outline" onclick="openWriter('poem')">🪶 Write a Poem</button>
+                </div>
+                <div id="myworks-list" class="works-list"></div>
+            </div>
+
+            <div id="writer-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="writer-title">Write Your Story</h3>
+                        <button class="modal-close" onclick="closeWriter()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="writer-work-title" placeholder="Your title...">
+                        </div>
+                        <div class="form-group">
+                            <label>Content</label>
+                            <textarea id="writer-work-content" rows="12" placeholder="Let your imagination flow..."></textarea>
+                        </div>
+                        <button class="btn-primary btn-full" onclick="saveManualWork()">💾 Save to My Works</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
